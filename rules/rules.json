@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "version": 1,
+  "sites": [
+    {
+      "id": "wikimedia-commons",
+      "hosts": ["commons.wikimedia.org", "commons.m.wikimedia.org"],
+      "path": "^/wiki/File:(.+)$",
+      "request": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:{1}&prop=imageinfo&iiprop=url&format=json",
+      "find": [{ "json": "query.pages.*.imageinfo.*.url" }]
+    }
+  ]
+}

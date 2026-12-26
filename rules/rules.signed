@@ -1,0 +1,14 @@
+MEUCIQCOJp91RsyTjanfzlr9SXrc486UOM0S7rUgs3Mj3UlhHgIgQl9HgwATqM04r7++X0Vj2UJzdpAvdCIDllQoDyKrP8k=
+{
+  "format": 1,
+  "version": 1,
+  "sites": [
+    {
+      "id": "wikimedia-commons",
+      "hosts": ["commons.wikimedia.org", "commons.m.wikimedia.org"],
+      "path": "^/wiki/File:(.+)$",
+      "request": "https://commons.wikimedia.org/w/api.php?action=query&titles=File:{1}&prop=imageinfo&iiprop=url&format=json",
+      "find": [{ "json": "query.pages.*.imageinfo.*.url" }]
+    }
+  ]
+}
